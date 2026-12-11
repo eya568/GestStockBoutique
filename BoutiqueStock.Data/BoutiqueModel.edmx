@@ -1,0 +1,1168 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="BoutiqueStockDbModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Approvisionnement">
+          <Key>
+            <PropertyRef Name="NumeroAppro" />
+          </Key>
+          <Property Name="NumeroAppro" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DateAppro" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="DateReception" Type="datetime2" Precision="0" />
+          <Property Name="Statut" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="IdFournisseur" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Article">
+          <Key>
+            <PropertyRef Name="CodeArticle" />
+          </Key>
+          <Property Name="CodeArticle" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="Designation" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="500" />
+          <Property Name="Marque" Type="nvarchar" MaxLength="80" />
+          <Property Name="TauxTVA" Type="decimal" Precision="5" Scale="4" Nullable="false" />
+          <Property Name="Actif" Type="bit" Nullable="false" />
+          <Property Name="CodeCateg" Type="varchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Categorie">
+          <Key>
+            <PropertyRef Name="CodeCateg" />
+          </Key>
+          <Property Name="CodeCateg" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="DesignationCateg" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Client">
+          <Key>
+            <PropertyRef Name="CodeClient" />
+          </Key>
+          <Property Name="CodeClient" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Nom" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="Prenom" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="Telephone" Type="varchar" MaxLength="20" />
+          <Property Name="Email" Type="nvarchar" MaxLength="120" />
+        </EntityType>
+        <EntityType Name="Fournisseur">
+          <Key>
+            <PropertyRef Name="IdFournisseur" />
+          </Key>
+          <Property Name="IdFournisseur" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RaisonSociale" Type="nvarchar" MaxLength="120" Nullable="false" />
+          <Property Name="Adresse" Type="nvarchar" MaxLength="200" />
+          <Property Name="Telephone" Type="varchar" MaxLength="20" />
+          <Property Name="Email" Type="nvarchar" MaxLength="120" />
+        </EntityType>
+        <EntityType Name="HistoriquePrix">
+          <Key>
+            <PropertyRef Name="IdPrix" />
+          </Key>
+          <Property Name="IdPrix" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CodeArticle" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="PrixVente" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="PrixAchat" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="DateEffet" Type="datetime2" Precision="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Inventaire">
+          <Key>
+            <PropertyRef Name="NumeroInventaire" />
+          </Key>
+          <Property Name="NumeroInventaire" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DateInventaire" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="Commentaire" Type="nvarchar" MaxLength="250" />
+          <Property Name="Statut" Type="varchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="LigneAppro">
+          <Key>
+            <PropertyRef Name="NumeroAppro" />
+            <PropertyRef Name="Sku" />
+          </Key>
+          <Property Name="NumeroAppro" Type="int" Nullable="false" />
+          <Property Name="Sku" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Quantite" Type="int" Nullable="false" />
+          <Property Name="PrixAchat" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="LigneInventaire">
+          <Key>
+            <PropertyRef Name="NumeroInventaire" />
+            <PropertyRef Name="Sku" />
+          </Key>
+          <Property Name="NumeroInventaire" Type="int" Nullable="false" />
+          <Property Name="Sku" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="QuantiteTheorique" Type="int" Nullable="false" />
+          <Property Name="QuantitePhysique" Type="int" />
+          <Property Name="Ecart" Type="int" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="LigneRetour">
+          <Key>
+            <PropertyRef Name="IdRetour" />
+            <PropertyRef Name="NumeroVente" />
+            <PropertyRef Name="Sku" />
+          </Key>
+          <Property Name="IdRetour" Type="int" Nullable="false" />
+          <Property Name="NumeroVente" Type="int" Nullable="false" />
+          <Property Name="Sku" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Quantite" Type="int" Nullable="false" />
+          <Property Name="PrixRembourse" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="LigneVente">
+          <Key>
+            <PropertyRef Name="NumeroVente" />
+            <PropertyRef Name="Sku" />
+          </Key>
+          <Property Name="NumeroVente" Type="int" Nullable="false" />
+          <Property Name="Sku" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Quantite" Type="int" Nullable="false" />
+          <Property Name="PrixUnitaire" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="Remise" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MouvementStock">
+          <Key>
+            <PropertyRef Name="IdMouvement" />
+          </Key>
+          <Property Name="IdMouvement" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DateMouvement" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="TypeMouvement" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Quantite" Type="int" Nullable="false" />
+          <Property Name="StockApres" Type="int" Nullable="false" />
+          <Property Name="Motif" Type="nvarchar" MaxLength="250" />
+          <Property Name="Sku" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IdUtilisateur" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Retour">
+          <Key>
+            <PropertyRef Name="IdRetour" />
+          </Key>
+          <Property Name="IdRetour" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DateRetour" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="Motif" Type="nvarchar" MaxLength="250" />
+          <Property Name="TotalRembourse" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Utilisateur">
+          <Key>
+            <PropertyRef Name="IdUtilisateur" />
+          </Key>
+          <Property Name="IdUtilisateur" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MotDePasseHash" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Role" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Actif" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Variante">
+          <Key>
+            <PropertyRef Name="Sku" />
+          </Key>
+          <Property Name="Sku" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="CodeArticle" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="CodeBarre" Type="varchar" MaxLength="50" />
+          <Property Name="Taille" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Couleur" Type="nvarchar" MaxLength="40" Nullable="false" />
+          <Property Name="QuantiteStock" Type="int" Nullable="false" />
+          <Property Name="SeuilAlerte" Type="int" Nullable="false" />
+          <Property Name="Actif" Type="bit" Nullable="false" />
+          <Property Name="RowVer" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Vente">
+          <Key>
+            <PropertyRef Name="NumeroVente" />
+          </Key>
+          <Property Name="NumeroVente" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DateVente" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="ModePaiement" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="MontantHT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="MontantTVA" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="MontantTTC" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="Statut" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="CodeClient" Type="varchar" MaxLength="20" />
+          <Property Name="IdUtilisateur" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Appro_Fournisseur">
+          <End Role="Fournisseur" Type="Self.Fournisseur" Multiplicity="1" />
+          <End Role="Approvisionnement" Type="Self.Approvisionnement" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Fournisseur">
+              <PropertyRef Name="IdFournisseur" />
+            </Principal>
+            <Dependent Role="Approvisionnement">
+              <PropertyRef Name="IdFournisseur" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Article_Categorie">
+          <End Role="Categorie" Type="Self.Categorie" Multiplicity="1" />
+          <End Role="Article" Type="Self.Article" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categorie">
+              <PropertyRef Name="CodeCateg" />
+            </Principal>
+            <Dependent Role="Article">
+              <PropertyRef Name="CodeCateg" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HistoriquePrix_Article">
+          <End Role="Article" Type="Self.Article" Multiplicity="1" />
+          <End Role="HistoriquePrix" Type="Self.HistoriquePrix" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Article">
+              <PropertyRef Name="CodeArticle" />
+            </Principal>
+            <Dependent Role="HistoriquePrix">
+              <PropertyRef Name="CodeArticle" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LigneAppro_Appro">
+          <End Role="Approvisionnement" Type="Self.Approvisionnement" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LigneAppro" Type="Self.LigneAppro" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Approvisionnement">
+              <PropertyRef Name="NumeroAppro" />
+            </Principal>
+            <Dependent Role="LigneAppro">
+              <PropertyRef Name="NumeroAppro" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LigneAppro_Variante">
+          <End Role="Variante" Type="Self.Variante" Multiplicity="1" />
+          <End Role="LigneAppro" Type="Self.LigneAppro" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Variante">
+              <PropertyRef Name="Sku" />
+            </Principal>
+            <Dependent Role="LigneAppro">
+              <PropertyRef Name="Sku" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LigneInventaire_Inventaire">
+          <End Role="Inventaire" Type="Self.Inventaire" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LigneInventaire" Type="Self.LigneInventaire" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventaire">
+              <PropertyRef Name="NumeroInventaire" />
+            </Principal>
+            <Dependent Role="LigneInventaire">
+              <PropertyRef Name="NumeroInventaire" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LigneInventaire_Variante">
+          <End Role="Variante" Type="Self.Variante" Multiplicity="1" />
+          <End Role="LigneInventaire" Type="Self.LigneInventaire" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Variante">
+              <PropertyRef Name="Sku" />
+            </Principal>
+            <Dependent Role="LigneInventaire">
+              <PropertyRef Name="Sku" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LigneRetour_LigneVente">
+          <End Role="LigneVente" Type="Self.LigneVente" Multiplicity="1" />
+          <End Role="LigneRetour" Type="Self.LigneRetour" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LigneVente">
+              <PropertyRef Name="NumeroVente" />
+              <PropertyRef Name="Sku" />
+            </Principal>
+            <Dependent Role="LigneRetour">
+              <PropertyRef Name="NumeroVente" />
+              <PropertyRef Name="Sku" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LigneRetour_Retour">
+          <End Role="Retour" Type="Self.Retour" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LigneRetour" Type="Self.LigneRetour" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Retour">
+              <PropertyRef Name="IdRetour" />
+            </Principal>
+            <Dependent Role="LigneRetour">
+              <PropertyRef Name="IdRetour" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LigneVente_Variante">
+          <End Role="Variante" Type="Self.Variante" Multiplicity="1" />
+          <End Role="LigneVente" Type="Self.LigneVente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Variante">
+              <PropertyRef Name="Sku" />
+            </Principal>
+            <Dependent Role="LigneVente">
+              <PropertyRef Name="Sku" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LigneVente_Vente">
+          <End Role="Vente" Type="Self.Vente" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LigneVente" Type="Self.LigneVente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vente">
+              <PropertyRef Name="NumeroVente" />
+            </Principal>
+            <Dependent Role="LigneVente">
+              <PropertyRef Name="NumeroVente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Mouvement_Utilisateur">
+          <End Role="Utilisateur" Type="Self.Utilisateur" Multiplicity="1" />
+          <End Role="MouvementStock" Type="Self.MouvementStock" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Utilisateur">
+              <PropertyRef Name="IdUtilisateur" />
+            </Principal>
+            <Dependent Role="MouvementStock">
+              <PropertyRef Name="IdUtilisateur" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Mouvement_Variante">
+          <End Role="Variante" Type="Self.Variante" Multiplicity="1" />
+          <End Role="MouvementStock" Type="Self.MouvementStock" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Variante">
+              <PropertyRef Name="Sku" />
+            </Principal>
+            <Dependent Role="MouvementStock">
+              <PropertyRef Name="Sku" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Variante_Article">
+          <End Role="Article" Type="Self.Article" Multiplicity="1" />
+          <End Role="Variante" Type="Self.Variante" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Article">
+              <PropertyRef Name="CodeArticle" />
+            </Principal>
+            <Dependent Role="Variante">
+              <PropertyRef Name="CodeArticle" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Vente_Client">
+          <End Role="Client" Type="Self.Client" Multiplicity="0..1" />
+          <End Role="Vente" Type="Self.Vente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Client">
+              <PropertyRef Name="CodeClient" />
+            </Principal>
+            <Dependent Role="Vente">
+              <PropertyRef Name="CodeClient" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Vente_Utilisateur">
+          <End Role="Utilisateur" Type="Self.Utilisateur" Multiplicity="1" />
+          <End Role="Vente" Type="Self.Vente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Utilisateur">
+              <PropertyRef Name="IdUtilisateur" />
+            </Principal>
+            <Dependent Role="Vente">
+              <PropertyRef Name="IdUtilisateur" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="BoutiqueStockDbModelStoreContainer">
+          <EntitySet Name="Approvisionnement" EntityType="Self.Approvisionnement" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Article" EntityType="Self.Article" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Categorie" EntityType="Self.Categorie" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Client" EntityType="Self.Client" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Fournisseur" EntityType="Self.Fournisseur" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HistoriquePrix" EntityType="Self.HistoriquePrix" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inventaire" EntityType="Self.Inventaire" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LigneAppro" EntityType="Self.LigneAppro" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LigneInventaire" EntityType="Self.LigneInventaire" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LigneRetour" EntityType="Self.LigneRetour" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LigneVente" EntityType="Self.LigneVente" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MouvementStock" EntityType="Self.MouvementStock" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Retour" EntityType="Self.Retour" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Utilisateur" EntityType="Self.Utilisateur" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Variante" EntityType="Self.Variante" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Vente" EntityType="Self.Vente" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Appro_Fournisseur" Association="Self.FK_Appro_Fournisseur">
+            <End Role="Fournisseur" EntitySet="Fournisseur" />
+            <End Role="Approvisionnement" EntitySet="Approvisionnement" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Article_Categorie" Association="Self.FK_Article_Categorie">
+            <End Role="Categorie" EntitySet="Categorie" />
+            <End Role="Article" EntitySet="Article" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HistoriquePrix_Article" Association="Self.FK_HistoriquePrix_Article">
+            <End Role="Article" EntitySet="Article" />
+            <End Role="HistoriquePrix" EntitySet="HistoriquePrix" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LigneAppro_Appro" Association="Self.FK_LigneAppro_Appro">
+            <End Role="Approvisionnement" EntitySet="Approvisionnement" />
+            <End Role="LigneAppro" EntitySet="LigneAppro" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LigneAppro_Variante" Association="Self.FK_LigneAppro_Variante">
+            <End Role="Variante" EntitySet="Variante" />
+            <End Role="LigneAppro" EntitySet="LigneAppro" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LigneInventaire_Inventaire" Association="Self.FK_LigneInventaire_Inventaire">
+            <End Role="Inventaire" EntitySet="Inventaire" />
+            <End Role="LigneInventaire" EntitySet="LigneInventaire" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LigneInventaire_Variante" Association="Self.FK_LigneInventaire_Variante">
+            <End Role="Variante" EntitySet="Variante" />
+            <End Role="LigneInventaire" EntitySet="LigneInventaire" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LigneRetour_LigneVente" Association="Self.FK_LigneRetour_LigneVente">
+            <End Role="LigneVente" EntitySet="LigneVente" />
+            <End Role="LigneRetour" EntitySet="LigneRetour" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LigneRetour_Retour" Association="Self.FK_LigneRetour_Retour">
+            <End Role="Retour" EntitySet="Retour" />
+            <End Role="LigneRetour" EntitySet="LigneRetour" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LigneVente_Variante" Association="Self.FK_LigneVente_Variante">
+            <End Role="Variante" EntitySet="Variante" />
+            <End Role="LigneVente" EntitySet="LigneVente" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LigneVente_Vente" Association="Self.FK_LigneVente_Vente">
+            <End Role="Vente" EntitySet="Vente" />
+            <End Role="LigneVente" EntitySet="LigneVente" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Mouvement_Utilisateur" Association="Self.FK_Mouvement_Utilisateur">
+            <End Role="Utilisateur" EntitySet="Utilisateur" />
+            <End Role="MouvementStock" EntitySet="MouvementStock" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Mouvement_Variante" Association="Self.FK_Mouvement_Variante">
+            <End Role="Variante" EntitySet="Variante" />
+            <End Role="MouvementStock" EntitySet="MouvementStock" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Variante_Article" Association="Self.FK_Variante_Article">
+            <End Role="Article" EntitySet="Article" />
+            <End Role="Variante" EntitySet="Variante" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Vente_Client" Association="Self.FK_Vente_Client">
+            <End Role="Client" EntitySet="Client" />
+            <End Role="Vente" EntitySet="Vente" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Vente_Utilisateur" Association="Self.FK_Vente_Utilisateur">
+            <End Role="Utilisateur" EntitySet="Utilisateur" />
+            <End Role="Vente" EntitySet="Vente" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BoutiqueStockDbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Approvisionnement">
+          <Key>
+            <PropertyRef Name="NumeroAppro" />
+          </Key>
+          <Property Name="NumeroAppro" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DateAppro" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="DateReception" Type="DateTime" Precision="0" />
+          <Property Name="Statut" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="IdFournisseur" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Fournisseur" Relationship="Self.FK_Appro_Fournisseur" FromRole="Approvisionnement" ToRole="Fournisseur" />
+          <NavigationProperty Name="LigneApproes" Relationship="Self.FK_LigneAppro_Appro" FromRole="Approvisionnement" ToRole="LigneAppro" />
+        </EntityType>
+        <EntityType Name="Article">
+          <Key>
+            <PropertyRef Name="CodeArticle" />
+          </Key>
+          <Property Name="CodeArticle" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Designation" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Marque" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="TauxTVA" Type="Decimal" Precision="5" Scale="4" Nullable="false" />
+          <Property Name="Actif" Type="Boolean" Nullable="false" />
+          <Property Name="CodeCateg" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Categorie" Relationship="Self.FK_Article_Categorie" FromRole="Article" ToRole="Categorie" />
+          <NavigationProperty Name="HistoriquePrixes" Relationship="Self.FK_HistoriquePrix_Article" FromRole="Article" ToRole="HistoriquePrix" />
+          <NavigationProperty Name="Variantes" Relationship="Self.FK_Variante_Article" FromRole="Article" ToRole="Variante" />
+        </EntityType>
+        <EntityType Name="Categorie">
+          <Key>
+            <PropertyRef Name="CodeCateg" />
+          </Key>
+          <Property Name="CodeCateg" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DesignationCateg" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Articles" Relationship="Self.FK_Article_Categorie" FromRole="Categorie" ToRole="Article" />
+        </EntityType>
+        <EntityType Name="Client">
+          <Key>
+            <PropertyRef Name="CodeClient" />
+          </Key>
+          <Property Name="CodeClient" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Nom" Type="String" MaxLength="80" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Prenom" Type="String" MaxLength="80" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Telephone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="120" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Ventes" Relationship="Self.FK_Vente_Client" FromRole="Client" ToRole="Vente" />
+        </EntityType>
+        <EntityType Name="Fournisseur">
+          <Key>
+            <PropertyRef Name="IdFournisseur" />
+          </Key>
+          <Property Name="IdFournisseur" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RaisonSociale" Type="String" MaxLength="120" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Adresse" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Telephone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="120" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Approvisionnements" Relationship="Self.FK_Appro_Fournisseur" FromRole="Fournisseur" ToRole="Approvisionnement" />
+        </EntityType>
+        <EntityType Name="HistoriquePrix">
+          <Key>
+            <PropertyRef Name="IdPrix" />
+          </Key>
+          <Property Name="IdPrix" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CodeArticle" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PrixVente" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="PrixAchat" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="DateEffet" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Article" Relationship="Self.FK_HistoriquePrix_Article" FromRole="HistoriquePrix" ToRole="Article" />
+        </EntityType>
+        <EntityType Name="Inventaire">
+          <Key>
+            <PropertyRef Name="NumeroInventaire" />
+          </Key>
+          <Property Name="NumeroInventaire" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DateInventaire" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Commentaire" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="LigneInventaires" Relationship="Self.FK_LigneInventaire_Inventaire" FromRole="Inventaire" ToRole="LigneInventaire" />
+          <Property Name="Statut" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="LigneAppro">
+          <Key>
+            <PropertyRef Name="NumeroAppro" />
+            <PropertyRef Name="Sku" />
+          </Key>
+          <Property Name="NumeroAppro" Type="Int32" Nullable="false" />
+          <Property Name="Sku" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Quantite" Type="Int32" Nullable="false" />
+          <Property Name="PrixAchat" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <NavigationProperty Name="Approvisionnement" Relationship="Self.FK_LigneAppro_Appro" FromRole="LigneAppro" ToRole="Approvisionnement" />
+          <NavigationProperty Name="Variante" Relationship="Self.FK_LigneAppro_Variante" FromRole="LigneAppro" ToRole="Variante" />
+        </EntityType>
+        <EntityType Name="LigneInventaire">
+          <Key>
+            <PropertyRef Name="NumeroInventaire" />
+            <PropertyRef Name="Sku" />
+          </Key>
+          <Property Name="NumeroInventaire" Type="Int32" Nullable="false" />
+          <Property Name="Sku" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="QuantiteTheorique" Type="Int32" Nullable="false" />
+          <Property Name="QuantitePhysique" Type="Int32" />
+          <Property Name="Ecart" Type="Int32" annotation:StoreGeneratedPattern="Computed" />
+          <NavigationProperty Name="Inventaire" Relationship="Self.FK_LigneInventaire_Inventaire" FromRole="LigneInventaire" ToRole="Inventaire" />
+          <NavigationProperty Name="Variante" Relationship="Self.FK_LigneInventaire_Variante" FromRole="LigneInventaire" ToRole="Variante" />
+        </EntityType>
+        <EntityType Name="LigneRetour">
+          <Key>
+            <PropertyRef Name="IdRetour" />
+            <PropertyRef Name="NumeroVente" />
+            <PropertyRef Name="Sku" />
+          </Key>
+          <Property Name="IdRetour" Type="Int32" Nullable="false" />
+          <Property Name="NumeroVente" Type="Int32" Nullable="false" />
+          <Property Name="Sku" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Quantite" Type="Int32" Nullable="false" />
+          <Property Name="PrixRembourse" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <NavigationProperty Name="LigneVente" Relationship="Self.FK_LigneRetour_LigneVente" FromRole="LigneRetour" ToRole="LigneVente" />
+          <NavigationProperty Name="Retour" Relationship="Self.FK_LigneRetour_Retour" FromRole="LigneRetour" ToRole="Retour" />
+        </EntityType>
+        <EntityType Name="LigneVente">
+          <Key>
+            <PropertyRef Name="NumeroVente" />
+            <PropertyRef Name="Sku" />
+          </Key>
+          <Property Name="NumeroVente" Type="Int32" Nullable="false" />
+          <Property Name="Sku" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Quantite" Type="Int32" Nullable="false" />
+          <Property Name="PrixUnitaire" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="Remise" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <NavigationProperty Name="LigneRetours" Relationship="Self.FK_LigneRetour_LigneVente" FromRole="LigneVente" ToRole="LigneRetour" />
+          <NavigationProperty Name="Variante" Relationship="Self.FK_LigneVente_Variante" FromRole="LigneVente" ToRole="Variante" />
+          <NavigationProperty Name="Vente" Relationship="Self.FK_LigneVente_Vente" FromRole="LigneVente" ToRole="Vente" />
+        </EntityType>
+        <EntityType Name="MouvementStock">
+          <Key>
+            <PropertyRef Name="IdMouvement" />
+          </Key>
+          <Property Name="IdMouvement" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DateMouvement" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="TypeMouvement" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Quantite" Type="Int32" Nullable="false" />
+          <Property Name="StockApres" Type="Int32" Nullable="false" />
+          <Property Name="Motif" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Sku" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="IdUtilisateur" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Utilisateur" Relationship="Self.FK_Mouvement_Utilisateur" FromRole="MouvementStock" ToRole="Utilisateur" />
+          <NavigationProperty Name="Variante" Relationship="Self.FK_Mouvement_Variante" FromRole="MouvementStock" ToRole="Variante" />
+        </EntityType>
+        <EntityType Name="Retour">
+          <Key>
+            <PropertyRef Name="IdRetour" />
+          </Key>
+          <Property Name="IdRetour" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DateRetour" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Motif" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="TotalRembourse" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <NavigationProperty Name="LigneRetours" Relationship="Self.FK_LigneRetour_Retour" FromRole="Retour" ToRole="LigneRetour" />
+        </EntityType>
+        <EntityType Name="Utilisateur">
+          <Key>
+            <PropertyRef Name="IdUtilisateur" />
+          </Key>
+          <Property Name="IdUtilisateur" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MotDePasseHash" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Role" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="MouvementStocks" Relationship="Self.FK_Mouvement_Utilisateur" FromRole="Utilisateur" ToRole="MouvementStock" />
+          <NavigationProperty Name="Ventes" Relationship="Self.FK_Vente_Utilisateur" FromRole="Utilisateur" ToRole="Vente" />
+          <Property Name="Actif" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Variante">
+          <Key>
+            <PropertyRef Name="Sku" />
+          </Key>
+          <Property Name="Sku" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CodeArticle" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CodeBarre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Taille" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Couleur" Type="String" MaxLength="40" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="QuantiteStock" Type="Int32" Nullable="false" />
+          <Property Name="SeuilAlerte" Type="Int32" Nullable="false" />
+          <Property Name="Actif" Type="Boolean" Nullable="false" />
+          <Property Name="RowVer" Type="Binary" MaxLength="8" FixedLength="true" Nullable="false" annotation:StoreGeneratedPattern="Computed" />
+          <NavigationProperty Name="Article" Relationship="Self.FK_Variante_Article" FromRole="Variante" ToRole="Article" />
+          <NavigationProperty Name="LigneApproes" Relationship="Self.FK_LigneAppro_Variante" FromRole="Variante" ToRole="LigneAppro" />
+          <NavigationProperty Name="LigneInventaires" Relationship="Self.FK_LigneInventaire_Variante" FromRole="Variante" ToRole="LigneInventaire" />
+          <NavigationProperty Name="LigneVentes" Relationship="Self.FK_LigneVente_Variante" FromRole="Variante" ToRole="LigneVente" />
+          <NavigationProperty Name="MouvementStocks" Relationship="Self.FK_Mouvement_Variante" FromRole="Variante" ToRole="MouvementStock" />
+        </EntityType>
+        <EntityType Name="Vente">
+          <Key>
+            <PropertyRef Name="NumeroVente" />
+          </Key>
+          <Property Name="NumeroVente" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DateVente" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="ModePaiement" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MontantHT" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="MontantTVA" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="MontantTTC" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="Statut" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CodeClient" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="IdUtilisateur" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Client" Relationship="Self.FK_Vente_Client" FromRole="Vente" ToRole="Client" />
+          <NavigationProperty Name="LigneVentes" Relationship="Self.FK_LigneVente_Vente" FromRole="Vente" ToRole="LigneVente" />
+          <NavigationProperty Name="Utilisateur" Relationship="Self.FK_Vente_Utilisateur" FromRole="Vente" ToRole="Utilisateur" />
+        </EntityType>
+        <Association Name="FK_Appro_Fournisseur">
+          <End Role="Fournisseur" Type="Self.Fournisseur" Multiplicity="1" />
+          <End Role="Approvisionnement" Type="Self.Approvisionnement" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Fournisseur">
+              <PropertyRef Name="IdFournisseur" />
+            </Principal>
+            <Dependent Role="Approvisionnement">
+              <PropertyRef Name="IdFournisseur" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LigneAppro_Appro">
+          <End Role="Approvisionnement" Type="Self.Approvisionnement" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LigneAppro" Type="Self.LigneAppro" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Approvisionnement">
+              <PropertyRef Name="NumeroAppro" />
+            </Principal>
+            <Dependent Role="LigneAppro">
+              <PropertyRef Name="NumeroAppro" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Article_Categorie">
+          <End Role="Categorie" Type="Self.Categorie" Multiplicity="1" />
+          <End Role="Article" Type="Self.Article" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categorie">
+              <PropertyRef Name="CodeCateg" />
+            </Principal>
+            <Dependent Role="Article">
+              <PropertyRef Name="CodeCateg" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HistoriquePrix_Article">
+          <End Role="Article" Type="Self.Article" Multiplicity="1" />
+          <End Role="HistoriquePrix" Type="Self.HistoriquePrix" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Article">
+              <PropertyRef Name="CodeArticle" />
+            </Principal>
+            <Dependent Role="HistoriquePrix">
+              <PropertyRef Name="CodeArticle" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Variante_Article">
+          <End Role="Article" Type="Self.Article" Multiplicity="1" />
+          <End Role="Variante" Type="Self.Variante" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Article">
+              <PropertyRef Name="CodeArticle" />
+            </Principal>
+            <Dependent Role="Variante">
+              <PropertyRef Name="CodeArticle" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Vente_Client">
+          <End Role="Client" Type="Self.Client" Multiplicity="0..1" />
+          <End Role="Vente" Type="Self.Vente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Client">
+              <PropertyRef Name="CodeClient" />
+            </Principal>
+            <Dependent Role="Vente">
+              <PropertyRef Name="CodeClient" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LigneInventaire_Inventaire">
+          <End Role="Inventaire" Type="Self.Inventaire" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LigneInventaire" Type="Self.LigneInventaire" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Inventaire">
+              <PropertyRef Name="NumeroInventaire" />
+            </Principal>
+            <Dependent Role="LigneInventaire">
+              <PropertyRef Name="NumeroInventaire" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LigneAppro_Variante">
+          <End Role="Variante" Type="Self.Variante" Multiplicity="1" />
+          <End Role="LigneAppro" Type="Self.LigneAppro" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Variante">
+              <PropertyRef Name="Sku" />
+            </Principal>
+            <Dependent Role="LigneAppro">
+              <PropertyRef Name="Sku" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LigneInventaire_Variante">
+          <End Role="Variante" Type="Self.Variante" Multiplicity="1" />
+          <End Role="LigneInventaire" Type="Self.LigneInventaire" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Variante">
+              <PropertyRef Name="Sku" />
+            </Principal>
+            <Dependent Role="LigneInventaire">
+              <PropertyRef Name="Sku" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LigneRetour_LigneVente">
+          <End Role="LigneVente" Type="Self.LigneVente" Multiplicity="1" />
+          <End Role="LigneRetour" Type="Self.LigneRetour" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LigneVente">
+              <PropertyRef Name="NumeroVente" />
+              <PropertyRef Name="Sku" />
+            </Principal>
+            <Dependent Role="LigneRetour">
+              <PropertyRef Name="NumeroVente" />
+              <PropertyRef Name="Sku" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LigneRetour_Retour">
+          <End Role="Retour" Type="Self.Retour" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LigneRetour" Type="Self.LigneRetour" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Retour">
+              <PropertyRef Name="IdRetour" />
+            </Principal>
+            <Dependent Role="LigneRetour">
+              <PropertyRef Name="IdRetour" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LigneVente_Variante">
+          <End Role="Variante" Type="Self.Variante" Multiplicity="1" />
+          <End Role="LigneVente" Type="Self.LigneVente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Variante">
+              <PropertyRef Name="Sku" />
+            </Principal>
+            <Dependent Role="LigneVente">
+              <PropertyRef Name="Sku" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LigneVente_Vente">
+          <End Role="Vente" Type="Self.Vente" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LigneVente" Type="Self.LigneVente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vente">
+              <PropertyRef Name="NumeroVente" />
+            </Principal>
+            <Dependent Role="LigneVente">
+              <PropertyRef Name="NumeroVente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Mouvement_Utilisateur">
+          <End Role="Utilisateur" Type="Self.Utilisateur" Multiplicity="1" />
+          <End Role="MouvementStock" Type="Self.MouvementStock" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Utilisateur">
+              <PropertyRef Name="IdUtilisateur" />
+            </Principal>
+            <Dependent Role="MouvementStock">
+              <PropertyRef Name="IdUtilisateur" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Mouvement_Variante">
+          <End Role="Variante" Type="Self.Variante" Multiplicity="1" />
+          <End Role="MouvementStock" Type="Self.MouvementStock" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Variante">
+              <PropertyRef Name="Sku" />
+            </Principal>
+            <Dependent Role="MouvementStock">
+              <PropertyRef Name="Sku" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Vente_Utilisateur">
+          <End Role="Utilisateur" Type="Self.Utilisateur" Multiplicity="1" />
+          <End Role="Vente" Type="Self.Vente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Utilisateur">
+              <PropertyRef Name="IdUtilisateur" />
+            </Principal>
+            <Dependent Role="Vente">
+              <PropertyRef Name="IdUtilisateur" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="BoutiqueStockDbEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Approvisionnements" EntityType="Self.Approvisionnement" />
+          <EntitySet Name="Articles" EntityType="Self.Article" />
+          <EntitySet Name="Categories" EntityType="Self.Categorie" />
+          <EntitySet Name="Clients" EntityType="Self.Client" />
+          <EntitySet Name="Fournisseurs" EntityType="Self.Fournisseur" />
+          <EntitySet Name="HistoriquePrixes" EntityType="Self.HistoriquePrix" />
+          <EntitySet Name="Inventaires" EntityType="Self.Inventaire" />
+          <EntitySet Name="LigneApproes" EntityType="Self.LigneAppro" />
+          <EntitySet Name="LigneInventaires" EntityType="Self.LigneInventaire" />
+          <EntitySet Name="LigneRetours" EntityType="Self.LigneRetour" />
+          <EntitySet Name="LigneVentes" EntityType="Self.LigneVente" />
+          <EntitySet Name="MouvementStocks" EntityType="Self.MouvementStock" />
+          <EntitySet Name="Retours" EntityType="Self.Retour" />
+          <EntitySet Name="Utilisateurs" EntityType="Self.Utilisateur" />
+          <EntitySet Name="Variantes" EntityType="Self.Variante" />
+          <EntitySet Name="Ventes" EntityType="Self.Vente" />
+          <AssociationSet Name="FK_Appro_Fournisseur" Association="Self.FK_Appro_Fournisseur">
+            <End Role="Fournisseur" EntitySet="Fournisseurs" />
+            <End Role="Approvisionnement" EntitySet="Approvisionnements" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LigneAppro_Appro" Association="Self.FK_LigneAppro_Appro">
+            <End Role="Approvisionnement" EntitySet="Approvisionnements" />
+            <End Role="LigneAppro" EntitySet="LigneApproes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Article_Categorie" Association="Self.FK_Article_Categorie">
+            <End Role="Categorie" EntitySet="Categories" />
+            <End Role="Article" EntitySet="Articles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HistoriquePrix_Article" Association="Self.FK_HistoriquePrix_Article">
+            <End Role="Article" EntitySet="Articles" />
+            <End Role="HistoriquePrix" EntitySet="HistoriquePrixes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Variante_Article" Association="Self.FK_Variante_Article">
+            <End Role="Article" EntitySet="Articles" />
+            <End Role="Variante" EntitySet="Variantes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Vente_Client" Association="Self.FK_Vente_Client">
+            <End Role="Client" EntitySet="Clients" />
+            <End Role="Vente" EntitySet="Ventes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LigneInventaire_Inventaire" Association="Self.FK_LigneInventaire_Inventaire">
+            <End Role="Inventaire" EntitySet="Inventaires" />
+            <End Role="LigneInventaire" EntitySet="LigneInventaires" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LigneAppro_Variante" Association="Self.FK_LigneAppro_Variante">
+            <End Role="Variante" EntitySet="Variantes" />
+            <End Role="LigneAppro" EntitySet="LigneApproes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LigneInventaire_Variante" Association="Self.FK_LigneInventaire_Variante">
+            <End Role="Variante" EntitySet="Variantes" />
+            <End Role="LigneInventaire" EntitySet="LigneInventaires" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LigneRetour_LigneVente" Association="Self.FK_LigneRetour_LigneVente">
+            <End Role="LigneVente" EntitySet="LigneVentes" />
+            <End Role="LigneRetour" EntitySet="LigneRetours" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LigneRetour_Retour" Association="Self.FK_LigneRetour_Retour">
+            <End Role="Retour" EntitySet="Retours" />
+            <End Role="LigneRetour" EntitySet="LigneRetours" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LigneVente_Variante" Association="Self.FK_LigneVente_Variante">
+            <End Role="Variante" EntitySet="Variantes" />
+            <End Role="LigneVente" EntitySet="LigneVentes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LigneVente_Vente" Association="Self.FK_LigneVente_Vente">
+            <End Role="Vente" EntitySet="Ventes" />
+            <End Role="LigneVente" EntitySet="LigneVentes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Mouvement_Utilisateur" Association="Self.FK_Mouvement_Utilisateur">
+            <End Role="Utilisateur" EntitySet="Utilisateurs" />
+            <End Role="MouvementStock" EntitySet="MouvementStocks" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Mouvement_Variante" Association="Self.FK_Mouvement_Variante">
+            <End Role="Variante" EntitySet="Variantes" />
+            <End Role="MouvementStock" EntitySet="MouvementStocks" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Vente_Utilisateur" Association="Self.FK_Vente_Utilisateur">
+            <End Role="Utilisateur" EntitySet="Utilisateurs" />
+            <End Role="Vente" EntitySet="Ventes" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BoutiqueStockDbModelStoreContainer" CdmEntityContainer="BoutiqueStockDbEntities">
+          <EntitySetMapping Name="Approvisionnements">
+            <EntityTypeMapping TypeName="BoutiqueStockDbModel.Approvisionnement">
+              <MappingFragment StoreEntitySet="Approvisionnement">
+                <ScalarProperty Name="NumeroAppro" ColumnName="NumeroAppro" />
+                <ScalarProperty Name="DateAppro" ColumnName="DateAppro" />
+                <ScalarProperty Name="DateReception" ColumnName="DateReception" />
+                <ScalarProperty Name="Statut" ColumnName="Statut" />
+                <ScalarProperty Name="IdFournisseur" ColumnName="IdFournisseur" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Articles">
+            <EntityTypeMapping TypeName="BoutiqueStockDbModel.Article">
+              <MappingFragment StoreEntitySet="Article">
+                <ScalarProperty Name="CodeArticle" ColumnName="CodeArticle" />
+                <ScalarProperty Name="Designation" ColumnName="Designation" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Marque" ColumnName="Marque" />
+                <ScalarProperty Name="TauxTVA" ColumnName="TauxTVA" />
+                <ScalarProperty Name="Actif" ColumnName="Actif" />
+                <ScalarProperty Name="CodeCateg" ColumnName="CodeCateg" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Categories">
+            <EntityTypeMapping TypeName="BoutiqueStockDbModel.Categorie">
+              <MappingFragment StoreEntitySet="Categorie">
+                <ScalarProperty Name="CodeCateg" ColumnName="CodeCateg" />
+                <ScalarProperty Name="DesignationCateg" ColumnName="DesignationCateg" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Clients">
+            <EntityTypeMapping TypeName="BoutiqueStockDbModel.Client">
+              <MappingFragment StoreEntitySet="Client">
+                <ScalarProperty Name="CodeClient" ColumnName="CodeClient" />
+                <ScalarProperty Name="Nom" ColumnName="Nom" />
+                <ScalarProperty Name="Prenom" ColumnName="Prenom" />
+                <ScalarProperty Name="Telephone" ColumnName="Telephone" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Fournisseurs">
+            <EntityTypeMapping TypeName="BoutiqueStockDbModel.Fournisseur">
+              <MappingFragment StoreEntitySet="Fournisseur">
+                <ScalarProperty Name="IdFournisseur" ColumnName="IdFournisseur" />
+                <ScalarProperty Name="RaisonSociale" ColumnName="RaisonSociale" />
+                <ScalarProperty Name="Adresse" ColumnName="Adresse" />
+                <ScalarProperty Name="Telephone" ColumnName="Telephone" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HistoriquePrixes">
+            <EntityTypeMapping TypeName="BoutiqueStockDbModel.HistoriquePrix">
+              <MappingFragment StoreEntitySet="HistoriquePrix">
+                <ScalarProperty Name="IdPrix" ColumnName="IdPrix" />
+                <ScalarProperty Name="CodeArticle" ColumnName="CodeArticle" />
+                <ScalarProperty Name="PrixVente" ColumnName="PrixVente" />
+                <ScalarProperty Name="PrixAchat" ColumnName="PrixAchat" />
+                <ScalarProperty Name="DateEffet" ColumnName="DateEffet" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventaires">
+            <EntityTypeMapping TypeName="BoutiqueStockDbModel.Inventaire">
+              <MappingFragment StoreEntitySet="Inventaire">
+                <ScalarProperty Name="Statut" ColumnName="Statut" />
+                <ScalarProperty Name="NumeroInventaire" ColumnName="NumeroInventaire" />
+                <ScalarProperty Name="DateInventaire" ColumnName="DateInventaire" />
+                <ScalarProperty Name="Commentaire" ColumnName="Commentaire" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LigneApproes">
+            <EntityTypeMapping TypeName="BoutiqueStockDbModel.LigneAppro">
+              <MappingFragment StoreEntitySet="LigneAppro">
+                <ScalarProperty Name="NumeroAppro" ColumnName="NumeroAppro" />
+                <ScalarProperty Name="Sku" ColumnName="Sku" />
+                <ScalarProperty Name="Quantite" ColumnName="Quantite" />
+                <ScalarProperty Name="PrixAchat" ColumnName="PrixAchat" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LigneInventaires">
+            <EntityTypeMapping TypeName="BoutiqueStockDbModel.LigneInventaire">
+              <MappingFragment StoreEntitySet="LigneInventaire">
+                <ScalarProperty Name="NumeroInventaire" ColumnName="NumeroInventaire" />
+                <ScalarProperty Name="Sku" ColumnName="Sku" />
+                <ScalarProperty Name="QuantiteTheorique" ColumnName="QuantiteTheorique" />
+                <ScalarProperty Name="QuantitePhysique" ColumnName="QuantitePhysique" />
+                <ScalarProperty Name="Ecart" ColumnName="Ecart" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LigneRetours">
+            <EntityTypeMapping TypeName="BoutiqueStockDbModel.LigneRetour">
+              <MappingFragment StoreEntitySet="LigneRetour">
+                <ScalarProperty Name="IdRetour" ColumnName="IdRetour" />
+                <ScalarProperty Name="NumeroVente" ColumnName="NumeroVente" />
+                <ScalarProperty Name="Sku" ColumnName="Sku" />
+                <ScalarProperty Name="Quantite" ColumnName="Quantite" />
+                <ScalarProperty Name="PrixRembourse" ColumnName="PrixRembourse" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LigneVentes">
+            <EntityTypeMapping TypeName="BoutiqueStockDbModel.LigneVente">
+              <MappingFragment StoreEntitySet="LigneVente">
+                <ScalarProperty Name="NumeroVente" ColumnName="NumeroVente" />
+                <ScalarProperty Name="Sku" ColumnName="Sku" />
+                <ScalarProperty Name="Quantite" ColumnName="Quantite" />
+                <ScalarProperty Name="PrixUnitaire" ColumnName="PrixUnitaire" />
+                <ScalarProperty Name="Remise" ColumnName="Remise" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MouvementStocks">
+            <EntityTypeMapping TypeName="BoutiqueStockDbModel.MouvementStock">
+              <MappingFragment StoreEntitySet="MouvementStock">
+                <ScalarProperty Name="IdMouvement" ColumnName="IdMouvement" />
+                <ScalarProperty Name="DateMouvement" ColumnName="DateMouvement" />
+                <ScalarProperty Name="TypeMouvement" ColumnName="TypeMouvement" />
+                <ScalarProperty Name="Quantite" ColumnName="Quantite" />
+                <ScalarProperty Name="StockApres" ColumnName="StockApres" />
+                <ScalarProperty Name="Motif" ColumnName="Motif" />
+                <ScalarProperty Name="Sku" ColumnName="Sku" />
+                <ScalarProperty Name="IdUtilisateur" ColumnName="IdUtilisateur" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Retours">
+            <EntityTypeMapping TypeName="BoutiqueStockDbModel.Retour">
+              <MappingFragment StoreEntitySet="Retour">
+                <ScalarProperty Name="IdRetour" ColumnName="IdRetour" />
+                <ScalarProperty Name="DateRetour" ColumnName="DateRetour" />
+                <ScalarProperty Name="Motif" ColumnName="Motif" />
+                <ScalarProperty Name="TotalRembourse" ColumnName="TotalRembourse" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Utilisateurs">
+            <EntityTypeMapping TypeName="BoutiqueStockDbModel.Utilisateur">
+              <MappingFragment StoreEntitySet="Utilisateur">
+                <ScalarProperty Name="Actif" ColumnName="Actif" />
+                <ScalarProperty Name="IdUtilisateur" ColumnName="IdUtilisateur" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="MotDePasseHash" ColumnName="MotDePasseHash" />
+                <ScalarProperty Name="Role" ColumnName="Role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Variantes">
+            <EntityTypeMapping TypeName="BoutiqueStockDbModel.Variante">
+              <MappingFragment StoreEntitySet="Variante">
+                <ScalarProperty Name="Sku" ColumnName="Sku" />
+                <ScalarProperty Name="CodeArticle" ColumnName="CodeArticle" />
+                <ScalarProperty Name="CodeBarre" ColumnName="CodeBarre" />
+                <ScalarProperty Name="Taille" ColumnName="Taille" />
+                <ScalarProperty Name="Couleur" ColumnName="Couleur" />
+                <ScalarProperty Name="QuantiteStock" ColumnName="QuantiteStock" />
+                <ScalarProperty Name="SeuilAlerte" ColumnName="SeuilAlerte" />
+                <ScalarProperty Name="Actif" ColumnName="Actif" />
+                <ScalarProperty Name="RowVer" ColumnName="RowVer" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Ventes">
+            <EntityTypeMapping TypeName="BoutiqueStockDbModel.Vente">
+              <MappingFragment StoreEntitySet="Vente">
+                <ScalarProperty Name="NumeroVente" ColumnName="NumeroVente" />
+                <ScalarProperty Name="DateVente" ColumnName="DateVente" />
+                <ScalarProperty Name="ModePaiement" ColumnName="ModePaiement" />
+                <ScalarProperty Name="MontantHT" ColumnName="MontantHT" />
+                <ScalarProperty Name="MontantTVA" ColumnName="MontantTVA" />
+                <ScalarProperty Name="MontantTTC" ColumnName="MontantTTC" />
+                <ScalarProperty Name="Statut" ColumnName="Statut" />
+                <ScalarProperty Name="CodeClient" ColumnName="CodeClient" />
+                <ScalarProperty Name="IdUtilisateur" ColumnName="IdUtilisateur" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Aucun" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

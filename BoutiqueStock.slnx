@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BoutiqueStock.Controllers/BoutiqueStock.Controllers.csproj" Id="6f8d135f-e972-4cfe-a43f-9f776b070aa8" />
+  <Project Path="BoutiqueStock.Data/BoutiqueStock.Data.csproj" Id="dce22ad2-ce71-4922-b8c2-9e3438b059d8" />
+  <Project Path="BoutiqueStock.WinForms/BoutiqueStock.WinForms.csproj" Id="6825b9d5-df3a-4baf-8c40-4b21dedd922b" />
+</Solution>
