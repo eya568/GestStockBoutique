@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
@@ -24,7 +25,6 @@ namespace BoutiqueStock.WinForms.Views
 
         // ----- encaissement -----
         private readonly ComboBox _cboClient = Theme.Combo();
-        private readonly ComboBox _cboPaiement = Theme.Combo();
         private readonly Label _lblHT = new Label();
         private readonly Label _lblTVA = new Label();
         private readonly Label _lblTotal = new Label();
@@ -89,6 +89,7 @@ namespace BoutiqueStock.WinForms.Views
             _grille.Dock = DockStyle.Fill;
             _grille.DataSource = _panier;
             ConfigurerColonnes();
+            _grille.CellParsing += Grille_CellParsing;
             _grille.CellEndEdit += Grille_CellEndEdit;
             _grille.DataError += (s, e) =>
             {
@@ -151,8 +152,6 @@ namespace BoutiqueStock.WinForms.Views
 
             flux.Controls.Add(Theme.FieldLabel("Client"));
             flux.Controls.Add(_cboClient);
-            flux.Controls.Add(Theme.FieldLabel("Mode de paiement"));
-            flux.Controls.Add(_cboPaiement);
 
             var totaux = new TableLayoutPanel
             {
@@ -241,7 +240,10 @@ namespace BoutiqueStock.WinForms.Views
             if (_grille.Columns.Contains("Quantite"))
                 _grille.Columns["Quantite"].HeaderCell.Style.ForeColor = Theme.Accent;
             if (_grille.Columns.Contains("Remise"))
+            {
+                _grille.Columns["Remise"].HeaderText = "Remise (€ ou %)";
                 _grille.Columns["Remise"].HeaderCell.Style.ForeColor = Theme.Accent;
+            }
         }
 
         private void Initialiser()
@@ -251,10 +253,6 @@ namespace BoutiqueStock.WinForms.Views
                 _cboClient.DisplayMember = "Libelle";
                 _cboClient.ValueMember = "Code";
                 _cboClient.DataSource = _ctrl.GetClients();
-
-                _cboPaiement.Items.Clear();
-                _cboPaiement.Items.AddRange(VenteController.ModesPaiement);
-                _cboPaiement.SelectedIndex = 0;
 
                 ChargerAutoCompletion();
                 MettreAJourTotaux();
@@ -327,6 +325,47 @@ namespace BoutiqueStock.WinForms.Views
             }
         }
 
+        private void Grille_CellParsing(object sender, DataGridViewCellParsingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0 || _grille.Columns[e.ColumnIndex].Name != "Remise") return;
+
+            string saisie = Convert.ToString(e.Value).Trim();
+            if (saisie.Length == 0) return;
+
+            bool pourcentage = saisie.EndsWith("%", StringComparison.Ordinal);
+            if (pourcentage) saisie = saisie.Substring(0, saisie.Length - 1).Trim();
+
+            decimal valeur;
+            if (!LireDecimal(saisie, out valeur))
+            {
+                e.ParsingApplied = false;
+                Afficher(false, "Remise invalide : saisissez un montant (ex. 12,50) ou un pourcentage (ex. 10%).");
+                return;
+            }
+
+            if (pourcentage)
+            {
+                var ligne = _grille.Rows[e.RowIndex].DataBoundItem as LignePanierDto;
+                if (ligne != null)
+                {
+                    decimal brut = ligne.PrixUnitaire * ligne.Quantite;
+                    valeur = Math.Round(brut * valeur / 100m, 2, MidpointRounding.AwayFromZero);
+                }
+            }
+
+            e.Value = valeur;
+            e.ParsingApplied = true;
+        }
+
+        private static bool LireDecimal(string texte, out decimal valeur)
+        {
+            if (decimal.TryParse(texte, NumberStyles.Number, CultureInfo.CurrentCulture, out valeur))
+                return true;
+
+            string normalise = texte.Replace(',', '.');
+            return decimal.TryParse(normalise, NumberStyles.Number, CultureInfo.InvariantCulture, out valeur);
+        }
+
         private void Grille_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.RowIndex >= _panier.Count) return;
@@ -339,8 +378,12 @@ namespace BoutiqueStock.WinForms.Views
                 Afficher(false, "Stock disponible : " + l.StockDisponible + ".");
             }
 
-            if (l.Remise < 0) l.Remise = 0m;
             decimal brut = l.PrixUnitaire * l.Quantite;
+            if (l.Remise < 0)
+            {
+                l.Remise = 0m;
+                Afficher(false, "La remise doit être positive et exprimée en montant.");
+            }
             if (l.Remise > brut)
             {
                 l.Remise = brut;
@@ -408,14 +451,13 @@ namespace BoutiqueStock.WinForms.Views
 
             var client = _cboClient.SelectedItem as ClientChoixDto;
             string codeClient = client != null ? client.Code : "";
-            string mode = _cboPaiement.SelectedItem as string;
             var lignes = _panier.ToList();
 
             ResultatVente resultat;
             try
             {
                 _btnValider.Enabled = false;
-                resultat = _ctrl.Valider(lignes, codeClient, mode);
+                resultat = _ctrl.Valider(lignes, codeClient);
             }
             catch (Exception ex)
             {

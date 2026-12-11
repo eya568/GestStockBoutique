@@ -22,7 +22,6 @@ namespace BoutiqueStock.Data
     
         public int NumeroVente { get; set; }
         public System.DateTime DateVente { get; set; }
-        public string ModePaiement { get; set; }
         public decimal MontantHT { get; set; }
         public decimal MontantTVA { get; set; }
         public decimal MontantTTC { get; set; }

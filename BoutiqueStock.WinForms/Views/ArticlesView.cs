@@ -262,6 +262,7 @@ namespace BoutiqueStock.WinForms.Views
             Theme.FormatColumn(_grille, "PrixVente", "N2");
             _lblCompteur.Text = liste.Count + (liste.Count > 1 ? " articles" : " article");
 
+            _grille.CurrentCell = null;
             _grille.ClearSelection();
             DataGridViewRow cible = null;
             if (codeASelectionner != null)
@@ -275,7 +276,10 @@ namespace BoutiqueStock.WinForms.Views
             _chargement = false;
 
             if (cible != null)
+            {
+                cible.Selected = true;
                 _grille.CurrentCell = cible.Cells[0];   // déclenche SelectionChanged -> remplit le formulaire
+            }
         }
 
         private void Grille_SelectionChanged(object sender, EventArgs e)

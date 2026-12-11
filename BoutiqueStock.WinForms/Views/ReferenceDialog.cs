@@ -149,6 +149,8 @@ namespace BoutiqueStock.WinForms.Views
             _txtTaille.TextChanged += (s, e) => ProposerSku();
             _txtCouleur.TextChanged += (s, e) => ProposerSku();
             _txtSku.KeyPress += (s, e) => _skuManuel = true;
+            _txtSku.KeyPress += (s, e) => _txtSku.ReadOnly = false;
+            _txtSku.ReadOnly = true;
 
             Load += (s, e) =>
             {
@@ -161,8 +163,9 @@ namespace BoutiqueStock.WinForms.Views
                 _blocNouveau.Visible = EstNouvelArticle();
                 if (!string.IsNullOrWhiteSpace(skuSuggere))
                 {
-                    _txtSku.Text = skuSuggere;
-                    _skuManuel = true;
+                    _txtSku.Text = skuSuggere.Trim().ToUpperInvariant();
+                    _skuManuel = false;
+                    _txtSku.ReadOnly = true;
                 }
             };
         }
@@ -194,7 +197,7 @@ namespace BoutiqueStock.WinForms.Views
             if (code.Length == 0 || (couleur.Length == 0 && taille.Length == 0)) { _txtSku.Text = ""; return; }
 
             if (couleur.Length > 3) couleur = couleur.Substring(0, 3);
-            _txtSku.Text = code + "-" + couleur + "-" + taille;
+            _txtSku.Text = (code + "-" + couleur + "-" + taille).ToUpperInvariant();
         }
 
         private static string Simplifier(string texte)

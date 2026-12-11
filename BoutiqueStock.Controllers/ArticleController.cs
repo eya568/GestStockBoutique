@@ -108,7 +108,7 @@ namespace BoutiqueStock.Controllers
 
             using (var db = new BoutiqueStockDbEntities())
             {
-                string code = dto.CodeArticle.Trim();
+                string code = dto.CodeArticle.Trim().ToUpperInvariant();
                 if (db.Articles.Any(a => a.CodeArticle == code))
                     return Resultat.Erreur("Ce code article existe déjà.");
 
@@ -118,7 +118,7 @@ namespace BoutiqueStock.Controllers
                     Designation = dto.Designation.Trim(),
                     Marque = string.IsNullOrWhiteSpace(dto.Marque) ? null : dto.Marque.Trim(),
                     TauxTVA = dto.TauxTVA,
-                    CodeCateg = dto.CodeCateg,
+                    CodeCateg = dto.CodeCateg.Trim().ToUpperInvariant(),
                     Actif = dto.Actif
                 });
                 db.SaveChanges();
@@ -133,13 +133,13 @@ namespace BoutiqueStock.Controllers
 
             using (var db = new BoutiqueStockDbEntities())
             {
-                var article = db.Articles.Find(dto.CodeArticle.Trim());
+                var article = db.Articles.Find(dto.CodeArticle.Trim().ToUpperInvariant());
                 if (article == null) return Resultat.Erreur("Article introuvable.");
 
                 article.Designation = dto.Designation.Trim();
                 article.Marque = string.IsNullOrWhiteSpace(dto.Marque) ? null : dto.Marque.Trim();
                 article.TauxTVA = dto.TauxTVA;
-                article.CodeCateg = dto.CodeCateg;
+                article.CodeCateg = dto.CodeCateg.Trim().ToUpperInvariant();
                 article.Actif = dto.Actif;
                 db.SaveChanges();
                 return Resultat.Ok("Article modifié.");

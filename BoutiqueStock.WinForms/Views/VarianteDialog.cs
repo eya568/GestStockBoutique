@@ -29,7 +29,7 @@ namespace BoutiqueStock.WinForms.Views
 
         public VarianteDialog(string codeArticle, VarianteDto existant, Func<VarianteDto, Resultat> sauvegarder)
         {
-            _codeArticle = codeArticle;
+            _codeArticle = (codeArticle ?? "").Trim().ToUpperInvariant();
             _edition = existant != null;
             _sauvegarder = sauvegarder;
 
@@ -148,7 +148,12 @@ namespace BoutiqueStock.WinForms.Views
             else
             {
                 _nudSeuil.Value = 3;
-                _txtSku.KeyPress += (s, e) => _skuManuel = true;
+                _txtSku.ReadOnly = true;
+                _txtSku.KeyPress += (s, e) =>
+                {
+                    _skuManuel = true;
+                    _txtSku.ReadOnly = false;
+                };
                 _txtTaille.TextChanged += (s, e) => ProposerSku();
                 _txtCouleur.TextChanged += (s, e) => ProposerSku();
             }
@@ -169,7 +174,7 @@ namespace BoutiqueStock.WinForms.Views
             if (couleur.Length == 0 && taille.Length == 0) { _txtSku.Text = ""; return; }
 
             if (couleur.Length > 3) couleur = couleur.Substring(0, 3);
-            _txtSku.Text = _codeArticle + "-" + couleur + "-" + taille;
+            _txtSku.Text = (_codeArticle + "-" + couleur + "-" + taille).ToUpperInvariant();
         }
 
         private static string Simplifier(string texte)

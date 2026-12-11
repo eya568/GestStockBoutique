@@ -159,6 +159,7 @@ namespace BoutiqueStock.WinForms.Views
             _chargement = true;
             _grilleListe.DataSource = _ctrl.GetAll();
             Theme.FormatColumn(_grilleListe, "Date", "dd/MM/yyyy HH:mm");
+            _grilleListe.CurrentCell = null;
             _grilleListe.ClearSelection();
 
             DataGridViewRow cible = null;
@@ -172,7 +173,11 @@ namespace BoutiqueStock.WinForms.Views
             }
             _chargement = false;
 
-            if (cible != null) _grilleListe.CurrentCell = cible.Cells[0];
+            if (cible != null)
+            {
+                cible.Selected = true;
+                _grilleListe.CurrentCell = cible.Cells[0];
+            }
             else ChargerLignes();
         }
 
@@ -234,7 +239,11 @@ namespace BoutiqueStock.WinForms.Views
                 if (dlg.ShowDialog(FindForm()) == DialogResult.OK)
                 {
                     RechargerListe(null);
-                    if (_grilleListe.Rows.Count > 0) _grilleListe.CurrentCell = _grilleListe.Rows[0].Cells[0];
+                    if (_grilleListe.Rows.Count > 0)
+                    {
+                        _grilleListe.Rows[0].Selected = true;
+                        _grilleListe.CurrentCell = _grilleListe.Rows[0].Cells[0];
+                    }
                     Afficher(true, dlg.MessageSucces);
                 }
             }

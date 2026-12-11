@@ -12,7 +12,6 @@ namespace BoutiqueStock.Controllers
         public DateTime Date { get; set; }
         public string Vendeur { get; set; }
         public string Client { get; set; }
-        public string Paiement { get; set; }
         [DisplayName("Total TTC")] public decimal Total { get; set; }
         [DisplayName("Statut")] public string StatutAffiche { get; set; }
         [Browsable(false)] public string Statut { get; set; }
@@ -46,7 +45,6 @@ namespace BoutiqueStock.Controllers
         public int NumeroVente { get; set; }
         public DateTime Date { get; set; }
         public string Client { get; set; }
-        public string ModePaiement { get; set; }
         public bool Annulee { get; set; }
         public decimal HT { get; set; }
         public decimal TVA { get; set; }
@@ -89,7 +87,6 @@ namespace BoutiqueStock.Controllers
                     {
                         v.NumeroVente,
                         v.DateVente,
-                        v.ModePaiement,
                         v.MontantTTC,
                         v.Statut,
                         Vendeur = v.Utilisateur.Login,
@@ -103,7 +100,6 @@ namespace BoutiqueStock.Controllers
                     Date = v.DateVente,
                     Vendeur = v.Vendeur,
                     Client = v.ClientNom ?? "Client de passage",
-                    Paiement = v.ModePaiement,
                     Total = v.MontantTTC,
                     Statut = v.Statut,
                     StatutAffiche = v.Statut == "Validee" ? "Validée" : "Annulée"
@@ -155,7 +151,6 @@ namespace BoutiqueStock.Controllers
                     {
                         x.NumeroVente,
                         x.DateVente,
-                        x.ModePaiement,
                         x.MontantHT,
                         x.MontantTVA,
                         x.MontantTTC,
@@ -171,7 +166,6 @@ namespace BoutiqueStock.Controllers
                     NumeroVente = v.NumeroVente,
                     Date = v.DateVente,
                     Client = v.ClientNom,
-                    ModePaiement = v.ModePaiement,
                     HT = v.MontantHT,
                     TVA = v.MontantTVA,
                     TTC = v.MontantTTC,

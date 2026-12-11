@@ -67,44 +67,78 @@
     <Compile Include="UI\NavButton.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="UI\TabButton.cs" />
+    <Compile Include="UI\TabButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="UI\TableCard.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="UI\Theme.cs" />
     <Compile Include="UI\TicketBuilder.cs" />
-    <Compile Include="Views\ApproDialog.cs" />
-    <Compile Include="Views\ApprovisionnementsView.cs" />
+    <Compile Include="Views\ApproDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\ApprovisionnementsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="Views\ArticlesView.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Views\CasseDialog.cs" />
+    <Compile Include="Views\CasseDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Views\DashboardView.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Views\GestionViews.cs" />
-    <Compile Include="Views\HistoriqueVentesView.cs" />
-    <Compile Include="Views\InventaireDialog.cs" />
-    <Compile Include="Views\InventairesView.cs" />
+    <Compile Include="Views\HistoriqueVentesView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\InventaireDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\InventairesView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="Views\LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Views\MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Views\MotifDialog.cs" />
+    <Compile Include="Views\MotifDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Views\PlaceholderView.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Views\PrixDialog.cs" />
-    <Compile Include="Views\PrixPanel.cs" />
-    <Compile Include="Views\ReferenceDialog.cs" />
-    <Compile Include="Views\RetoursView.cs" />
-    <Compile Include="Views\StockView.cs" />
-    <Compile Include="Views\TicketDialog.cs" />
-    <Compile Include="Views\VarianteDialog.cs" />
-    <Compile Include="Views\VariantesPanel.cs" />
-    <Compile Include="Views\VentesView.cs" />
+    <Compile Include="Views\PrixDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\PrixPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\ReferenceDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\RetoursView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\StockView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\TicketDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\VarianteDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\VariantesPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\VentesView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>

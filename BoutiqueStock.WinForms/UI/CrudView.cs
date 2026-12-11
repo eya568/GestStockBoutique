@@ -194,6 +194,7 @@ namespace BoutiqueStock.WinForms.UI
             var liste = _cfg.Charger(_txtRecherche.Text);
             _grille.DataSource = liste;
             _lblCompteur.Text = liste.Count + " " + (liste.Count > 1 ? _cfg.Pluriel : _cfg.Pluriel.TrimEnd('s'));
+            _grille.CurrentCell = null;
             _grille.ClearSelection();
 
             DataGridViewRow cible = null;
@@ -207,7 +208,11 @@ namespace BoutiqueStock.WinForms.UI
             }
             _chargement = false;
 
-            if (cible != null) _grille.CurrentCell = cible.Cells[0];
+            if (cible != null)
+            {
+                cible.Selected = true;
+                _grille.CurrentCell = cible.Cells[0];
+            }
         }
 
         private void Grille_SelectionChanged(object sender, EventArgs e)
