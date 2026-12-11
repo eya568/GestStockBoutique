@@ -278,7 +278,8 @@ namespace BoutiqueStock.WinForms.Views
             if (cible != null)
             {
                 cible.Selected = true;
-                _grille.CurrentCell = cible.Cells[0];   // déclenche SelectionChanged -> remplit le formulaire
+                _grille.CurrentCell = cible.Cells[0];
+                Remplir(cible.DataBoundItem as ArticleDto);
             }
         }
 

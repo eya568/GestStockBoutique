@@ -212,6 +212,7 @@ namespace BoutiqueStock.WinForms.UI
             {
                 cible.Selected = true;
                 _grille.CurrentCell = cible.Cells[0];
+                Remplir(cible.DataBoundItem as T);
             }
         }
 

@@ -146,10 +146,14 @@ namespace BoutiqueStock.WinForms.Views
             }
             _chargement = false;
 
+            if (cible == null && _grille.Rows.Count > 0)
+                cible = _grille.Rows[0];
+
             if (cible != null)
             {
                 cible.Selected = true;
                 _grille.CurrentCell = cible.Cells[0];
+                ChargerDetail();
             }
             else { _numeroCourant = 0; ChargerDetail(); }
         }
@@ -202,11 +206,6 @@ namespace BoutiqueStock.WinForms.Views
                 {
                     _cboStatut.SelectedIndex = 0;
                     Recharger(null);
-                    if (_grille.Rows.Count > 0)
-                    {
-                        _grille.Rows[0].Selected = true;
-                        _grille.CurrentCell = _grille.Rows[0].Cells[0];   // la plus récente
-                    }
                     Afficher(true, dlg.MessageSucces);
                 }
             }
