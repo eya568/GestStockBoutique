@@ -169,7 +169,6 @@
           </Key>
           <Property Name="NumeroVente" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="DateVente" Type="datetime2" Precision="0" Nullable="false" />
-          <Property Name="ModePaiement" Type="nvarchar" MaxLength="30" Nullable="false" />
           <Property Name="MontantHT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="MontantTVA" Type="decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="MontantTTC" Type="decimal" Precision="18" Scale="2" Nullable="false" />
@@ -658,7 +657,6 @@
           </Key>
           <Property Name="NumeroVente" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="DateVente" Type="DateTime" Nullable="false" Precision="0" />
-          <Property Name="ModePaiement" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="MontantHT" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="MontantTVA" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="MontantTTC" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
@@ -1132,7 +1130,6 @@
               <MappingFragment StoreEntitySet="Vente">
                 <ScalarProperty Name="NumeroVente" ColumnName="NumeroVente" />
                 <ScalarProperty Name="DateVente" ColumnName="DateVente" />
-                <ScalarProperty Name="ModePaiement" ColumnName="ModePaiement" />
                 <ScalarProperty Name="MontantHT" ColumnName="MontantHT" />
                 <ScalarProperty Name="MontantTVA" ColumnName="MontantTVA" />
                 <ScalarProperty Name="MontantTTC" ColumnName="MontantTTC" />

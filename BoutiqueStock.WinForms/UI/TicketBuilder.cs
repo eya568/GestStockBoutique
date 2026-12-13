@@ -36,8 +36,6 @@ namespace BoutiqueStock.WinForms.UI
             sb.AppendLine(Aligner("TVA", t.TVA.ToString("N2"), L));
             sb.AppendLine(Aligner("TOTAL TTC", t.TTC.ToString("N2") + " " + Theme.Devise, L));
             sb.AppendLine();
-            sb.AppendLine("Paiement : " + t.ModePaiement);
-            sb.AppendLine();
             sb.AppendLine(Centrer("Merci de votre visite !", L));
             return sb.ToString();
         }

@@ -78,7 +78,7 @@ namespace BoutiqueStock.Controllers
 
             using (var db = new BoutiqueStockDbEntities())
             {
-                var c = db.Set<Categorie>().Find(d.CodeCateg.Trim());
+                var c = db.Set<Categorie>().Find(d.CodeCateg.Trim().ToUpperInvariant());
                 if (c == null) return Resultat.Erreur("Catégorie introuvable.");
 
                 c.DesignationCateg = d.DesignationCateg.Trim();

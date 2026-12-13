@@ -63,7 +63,7 @@ namespace BoutiqueStock.Controllers
 
             using (var db = new BoutiqueStockDbEntities())
             {
-                string code = d.CodeClient.Trim();
+                string code = d.CodeClient.Trim().ToUpperInvariant();
                 if (db.Set<Client>().Any(c => c.CodeClient == code))
                     return Resultat.Erreur("Ce code client existe déjà.");
 
@@ -87,7 +87,7 @@ namespace BoutiqueStock.Controllers
 
             using (var db = new BoutiqueStockDbEntities())
             {
-                var c = db.Set<Client>().Find(d.CodeClient.Trim());
+                var c = db.Set<Client>().Find(d.CodeClient.Trim().ToUpperInvariant());
                 if (c == null) return Resultat.Erreur("Client introuvable.");
 
                 c.Nom = d.Nom.Trim();

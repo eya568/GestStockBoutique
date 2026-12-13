@@ -15,7 +15,7 @@ namespace BoutiqueStock.Controllers
         [ReadOnly(true)] public string Couleur { get; set; }
         [DisplayName("Prix TTC"), ReadOnly(true)] public decimal PrixUnitaire { get; set; }
         [DisplayName("Qté")] public int Quantite { get; set; }
-        [DisplayName("Remise (montant)")] public decimal Remise { get; set; }
+        [DisplayName("Remise (dt ou %)")] public decimal Remise { get; set; }
         [DisplayName("Total TTC")] public decimal TotalTTC { get { return PrixUnitaire * Quantite - Remise; } }
         [DisplayName("Dispo"), ReadOnly(true)] public int StockDisponible { get; set; }
         [Browsable(false)] public decimal TauxTVA { get; set; }
@@ -50,8 +50,6 @@ namespace BoutiqueStock.Controllers
 
     public class VenteController
     {
-        public static readonly string[] ModesPaiement = { "Espèces", "Carte bancaire", "Chèque", "Virement" };
-
         // ------------------------------------------------------------------
         // Lectures pour l'écran de caisse
         // ------------------------------------------------------------------
@@ -174,12 +172,10 @@ namespace BoutiqueStock.Controllers
         // ------------------------------------------------------------------
         // Validation de la vente : UNE transaction
         // ------------------------------------------------------------------
-        public ResultatVente Valider(IList<LignePanierDto> lignes, string codeClient, string modePaiement)
+        public ResultatVente Valider(IList<LignePanierDto> lignes, string codeClient)
         {
             if (Session.Utilisateur == null) return ResultatVente.Erreur("Aucun utilisateur connecté.");
             if (lignes == null || lignes.Count == 0) return ResultatVente.Erreur("Le panier est vide.");
-            if (string.IsNullOrWhiteSpace(modePaiement)) return ResultatVente.Erreur("Choisissez un mode de paiement.");
-
             foreach (var l in lignes)
             {
                 if (l.Quantite < 1)
@@ -240,7 +236,6 @@ namespace BoutiqueStock.Controllers
                     var vente = new Vente
                     {
                         DateVente = maintenant,
-                        ModePaiement = modePaiement,
                         MontantHT = t.HT,
                         MontantTVA = t.TVA,
                         MontantTTC = t.TTC,
